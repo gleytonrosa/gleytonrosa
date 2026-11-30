@@ -214,23 +214,24 @@ function Index() {
       </header>
 
       <main id="topo" className="mx-auto max-w-4xl px-5">
-        <section className="pt-14 pb-8 text-center sm:pt-20">
+        <section className="hero-light pt-10 pb-8 text-center sm:pt-14">
           <h1 className="sr-only">
             Gleyton Rosa — Executivo de Marketing, Estratégia Comercial e IA Aplicada a Negócios
           </h1>
+          <div className="logo-stage mx-auto max-w-xl rounded-2xl px-6 py-10 sm:py-12">
           <img
             src={logoPrincipal.url}
             alt="Gleyton Rosa — Executivo • Marketing • Estratégia • Tecnologia e IA"
             className="mx-auto w-[260px] object-contain sm:w-[340px]"
           />
+          </div>
           <p className="mx-auto mt-10 max-w-[48ch] text-[15px] leading-relaxed text-muted-foreground">
             Gestão comercial e marketing com estratégia, processos, dados e inteligência artificial aplicada a
             negócios — para transformar intenção comercial em operação que entrega.
           </p>
           <a
             href="#contato"
-            className="mt-10 inline-block rounded-sm px-8 py-3.5 font-sans text-[11px] uppercase tracking-brand text-primary-foreground shadow-[var(--shadow-gold)] transition-opacity hover:opacity-90"
-            style={{ backgroundImage: "var(--gradient-gold)" }}
+            className="mt-10 inline-block rounded-md bg-primary px-8 py-3.5 font-sans text-[11px] font-medium uppercase tracking-brand text-primary-foreground shadow-[var(--shadow-cta)] transition-[transform,background-color] hover:bg-primary/90 motion-safe:hover:-translate-y-0.5"
           >
             Fale comigo
           </a>
@@ -249,7 +250,7 @@ function Index() {
             <img
               src={portrait.url}
               alt="Gleyton Rosa"
-              className="size-24 shrink-0 rounded-full object-cover ring-1 ring-primary/40 sm:size-28"
+              className="size-24 shrink-0 rounded-full object-cover ring-2 ring-champagne ring-offset-4 ring-offset-background shadow-[var(--shadow-soft)] sm:size-28"
             />
             <div className="min-w-0">
               <p className="max-w-[56ch] text-[15px] leading-relaxed text-foreground/90">
@@ -270,9 +271,9 @@ function Index() {
           <h2 className="mt-6 font-display text-[19px] font-light leading-snug text-foreground/90 sm:text-[22px]">
             Atuação direta: quem analisa e desenha o projeto é quem acompanha até o resultado.
           </h2>
-          <div className="mt-10 grid gap-px overflow-hidden border border-border bg-border sm:grid-cols-2">
+          <div className="mt-10 grid gap-4 sm:grid-cols-2">
             {pilares.map((p) => (
-              <div key={p.n} className="bg-card p-6">
+              <div key={p.n} className="glass-card p-6">
                 <span className="font-sans text-[11px] tracking-brand text-primary">{p.n}</span>
                 <h3 className="mt-3 font-display text-xl tracking-wide text-foreground">{p.t}</h3>
                 <p className="mt-2 text-[13.5px] leading-relaxed text-muted-foreground">{p.d}</p>
@@ -281,7 +282,7 @@ function Index() {
           </div>
         </section>
 
-        <section id="ia" className="scroll-mt-28 border-t border-border py-16">
+        <section id="ia" className="section-alt scroll-mt-28 py-16">
           <SectionLabel n="03">IA Aplicada</SectionLabel>
           <h2 className="mt-6 font-display text-3xl font-light leading-tight tracking-wide text-foreground">
             IA Aplicada a Negócios
@@ -301,7 +302,7 @@ function Index() {
           </ul>
         </section>
 
-        <section id="servicos" className="scroll-mt-28 border-t border-border py-16">
+        <section id="servicos" className="scroll-mt-28 py-16">
           <SectionLabel n="04">Serviços</SectionLabel>
           <h2 className="mt-6 font-display text-3xl font-light leading-tight tracking-wide text-foreground">
             Serviços e Soluções
@@ -309,9 +310,9 @@ function Index() {
           <p className="mt-4 max-w-[60ch] text-[15px] leading-relaxed text-muted-foreground">
             Áreas de atuação e soluções, adaptadas à realidade de cada empresa.
           </p>
-          <div className="mt-8 grid gap-px overflow-hidden border border-border bg-border sm:grid-cols-2">
+          <div className="mt-8 grid gap-4 sm:grid-cols-2">
             {servicos.map((s) => (
-              <div key={s.t} className="bg-card p-6">
+              <div key={s.t} className="glass-card p-6">
                 <h3 className="font-display text-xl tracking-wide text-foreground">{s.t}</h3>
                 <p className="mt-2 text-[13.5px] leading-relaxed text-muted-foreground">{s.d}</p>
               </div>
@@ -319,7 +320,7 @@ function Index() {
           </div>
         </section>
 
-        <section id="trajetoria" className="scroll-mt-28 border-t border-border py-16">
+        <section id="trajetoria" className="section-alt scroll-mt-28 py-16">
           <SectionLabel n="05">Trajetória</SectionLabel>
           <h2 className="sr-only">Trajetória profissional</h2>
           <ol className="relative mt-10 border-l border-border">
@@ -334,7 +335,7 @@ function Index() {
           </ol>
         </section>
 
-        <section id="formacao" className="scroll-mt-28 border-t border-border pt-16">
+        <section id="formacao" className="scroll-mt-28 py-16">
           <SectionLabel n="06">Formação</SectionLabel>
           <h2 className="sr-only">Formação acadêmica</h2>
 
@@ -386,7 +387,7 @@ function Index() {
           </dl>
         </section>
 
-        <section className="border-t border-border py-20 text-center">
+        <section className="section-alt py-20 text-center">
           <p className="mx-auto font-display text-2xl font-light italic leading-snug text-foreground sm:whitespace-nowrap sm:text-3xl">
             “Resultado não é sorte. É estratégia repetida com disciplina.”
           </p>
@@ -395,12 +396,12 @@ function Index() {
           </p>
         </section>
 
-        <section id="contato" className="scroll-mt-28 border-t border-border py-16">
+        <section id="contato" className="scroll-mt-28 py-16">
           <SectionLabel n="07">Contato</SectionLabel>
           <h2 className="mt-8 font-display text-3xl font-light leading-tight tracking-wide text-foreground sm:whitespace-nowrap">
             Vamos conversar sobre o próximo passo do seu negócio.
           </h2>
-          <div className="mt-8 grid gap-px overflow-hidden border border-border bg-border sm:grid-cols-2">
+          <div className="mt-8 grid gap-4 sm:grid-cols-2">
             {contatos.map(({ Icon, label, value, href }) => {
               const inner = (
                 <span className="flex items-center gap-4">
@@ -421,12 +422,12 @@ function Index() {
                   href={href}
                   target={href.startsWith("http") ? "_blank" : undefined}
                   rel={href.startsWith("http") ? "noreferrer" : undefined}
-                  className="bg-card p-6 transition-colors hover:bg-secondary"
+                  className="glass-card block p-6 transition-[transform,box-shadow] hover:shadow-[var(--shadow-lift)] motion-safe:hover:-translate-y-0.5"
                 >
                   {inner}
                 </a>
               ) : (
-                <div key={label} className="bg-card p-6">
+                <div key={label} className="glass-card p-6">
                   {inner}
                 </div>
               );
