@@ -30,7 +30,6 @@ const nav = [
   { href: "#servicos", label: "Serviços" },
   { href: "#trajetoria", label: "Trajetória" },
   { href: "#formacao", label: "Formação" },
-  { href: "#conteudo", label: "Conteúdo" },
   { href: "#contato", label: "Contato" },
 ];
 
@@ -74,11 +73,6 @@ const servicos = [
   { t: "Dados e BI", d: "Organização de dados e painéis para acompanhar resultados e apoiar decisões." },
   { t: "Desenvolvimento e prototipagem com IA", d: "Prototipagem de soluções digitais, softwares e automações para validar ideias com agilidade." },
   { t: "Treinamentos corporativos", d: "Capacitação de equipes em IA, marketing, vendas e gestão comercial." },
-];
-
-const conteudos = [
-  { t: "GR Educação", d: "Cursos, e-books e treinamentos", futureHref: "https://suportei.grrosa.online" },
-  { t: "GR Notícias", d: "Notícias, análises e tendências em IA e tecnologia", futureHref: "https://noticias.grrosa.online" },
 ];
 
 const trajetoria = [
@@ -392,26 +386,6 @@ function Index() {
           </dl>
         </section>
 
-        <section id="conteudo" className="scroll-mt-28 pb-16">
-          <SectionLabel n="07">Conteúdo</SectionLabel>
-          <h2 className="mt-6 font-display text-3xl font-light leading-tight tracking-wide text-foreground">
-            Conhecimento e Conteúdo
-          </h2>
-          <div className="mt-8 grid gap-4 sm:grid-cols-2">
-            {conteudos.map((c) => (
-              // futureHref reservado: transformar em link quando o portal estiver ativo
-              <div key={c.t} data-future-href={c.futureHref} className="border border-border bg-card p-7">
-                <img src={monograma.url} alt="" aria-hidden="true" className="size-9 object-contain" />
-                <h3 className="mt-5 font-display text-2xl tracking-wide text-foreground">{c.t}</h3>
-                <p className="mt-2 text-[13.5px] leading-relaxed text-muted-foreground">{c.d}</p>
-                <span className="mt-5 inline-block rounded-sm border border-primary/50 px-3 py-1 font-sans text-[10px] uppercase tracking-brand text-primary">
-                  Em preparação
-                </span>
-              </div>
-            ))}
-          </div>
-        </section>
-
         <section className="border-t border-border py-20 text-center">
           <p className="mx-auto font-display text-2xl font-light italic leading-snug text-foreground sm:whitespace-nowrap sm:text-3xl">
             “Resultado não é sorte. É estratégia repetida com disciplina.”
@@ -422,7 +396,7 @@ function Index() {
         </section>
 
         <section id="contato" className="scroll-mt-28 border-t border-border py-16">
-          <SectionLabel n="08">Contato</SectionLabel>
+          <SectionLabel n="07">Contato</SectionLabel>
           <h2 className="mt-8 font-display text-3xl font-light leading-tight tracking-wide text-foreground sm:whitespace-nowrap">
             Vamos conversar sobre o próximo passo do seu negócio.
           </h2>

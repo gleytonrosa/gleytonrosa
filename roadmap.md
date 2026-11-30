@@ -21,3 +21,4 @@
 - [x] Formação: bloco "Mestrado stricto sensu" — Mestrado em Engenharia da Computação e Sistemas Inteligentes (em andamento)
 - [x] Formação: inserir "Pós-graduação em Computação em Nuvem (Cloud Computing)" entre Cybersecurity e Automação industrial
 - [x] Graduação: inserir "Engenharia de Software (em andamento)"
+- [x] Remover a seção "Conhecimento e Conteúdo" (GR Educação / GR Notícias) e o item do menu; Contato renumerado para 07
