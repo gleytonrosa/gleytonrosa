@@ -42,6 +42,55 @@ jobs:
       - name: Build
         run: bun run build
 
+      - name: Generate static website from approved assets
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import shutil
+          src = Path("src/assets")
+          out = Path("dist")
+          out.mkdir(exist_ok=True)
+          body = (src / "gr-redesign.html").read_text(encoding="utf-8")
+          body = body.replace("__GR_LOGO__", "./gr-monograma-oficial.webp").replace("__GR_PORTRAIT__", "./gr-retrato-oficial.jpg")
+          css = (src / "gr-redesign.css").read_text(encoding="utf-8")
+          for name in ["gr-monograma-oficial.webp", "gr-retrato-oficial.jpg"]:
+              shutil.copyfile(src / name, out / name)
+          for name in ["favicon.png", "robots.txt"]:
+              if (Path("public") / name).exists():
+                  shutil.copyfile(Path("public") / name, out / name)
+          js = """
+          document.addEventListener('click', event => {
+            const target = event.target;
+            if (!(target instanceof Element)) return;
+            const dialog = document.querySelector('#project-dialog');
+            const card = target.closest('.project-card');
+            if (card) {
+              dialog.querySelector('h2').textContent = card.dataset.title || '';
+              dialog.querySelector('p').textContent = card.dataset.description || '';
+              const link = dialog.querySelector('.dialog-link');
+              link.hidden = !card.dataset.url;
+              if (card.dataset.url) link.href = card.dataset.url;
+              else link.removeAttribute('href');
+              if (!dialog.open) dialog.showModal();
+            } else if (target.closest('.dialog-close')) {
+              dialog.close();
+            } else if (target === dialog) {
+              const r = dialog.getBoundingClientRect();
+              if (event.clientX < r.left || event.clientX > r.right || event.clientY < r.top || event.clientY > r.bottom) dialog.close();
+            }
+          });
+          """
+          head = '<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Gleyton Rosa — CODE + AI | CORPORATE</title><meta name="description" content="Estratégia, marketing, inteligência de mercado, engenharia de software e inteligência artificial."><meta name="author" content="Gleyton Rosa"><meta property="og:type" content="website"><meta property="og:title" content="Gleyton Rosa — CODE + AI | CORPORATE"><link rel="icon" href="./favicon.png"><style>'
+          analytics = """<script async src="https://www.googletagmanager.com/gtag/js?id=G-C39KZL044Q"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-C39KZL044Q');</script>"""
+          page = head + css + '</style>' + analytics + '</head><body>' + body + '<script>' + js + '</script></body></html>'
+          assert "__GR_" not in page
+          assert page.count('class="project-card"') == 6
+          assert 'CODE + AI' in page and 'CORPORATE' in page
+          (out / "index.html").write_text(page, encoding="utf-8")
+          (out / ".nojekyll").touch()
+          print("Static page and original assets ready")
+          PY
+
       - name: Setup Pages
         uses: actions/configure-pages@v5
 
