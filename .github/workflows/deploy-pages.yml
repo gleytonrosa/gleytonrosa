@@ -62,6 +62,28 @@ jobs:
           document.addEventListener('click', event => {
             const target = event.target;
             if (!(target instanceof Element)) return;
+            const emailDialog = document.querySelector("#email-dialog");
+            if (target.closest(".email-trigger")) {
+              const status = emailDialog.querySelector(".email-status");
+              status.textContent = "";
+              if (!emailDialog.open) emailDialog.showModal();
+              return;
+            }
+            if (target.closest(".email-close")) { emailDialog.close(); return; }
+            if (target.closest(".email-copy")) {
+              const input = emailDialog.querySelector("#email-address");
+              const status = emailDialog.querySelector(".email-status");
+              const fallback = () => { input.focus(); input.select(); status.textContent = "Endereço selecionado. Pressione Ctrl+C ou use a opção Copiar."; };
+              if (navigator.clipboard && window.isSecureContext) {
+                navigator.clipboard.writeText(input.value).then(() => { status.textContent = "Endereço copiado!"; }).catch(fallback);
+              } else fallback();
+              return;
+            }
+            if (target === emailDialog) {
+              const r = emailDialog.getBoundingClientRect();
+              if (event.clientX < r.left || event.clientX > r.right || event.clientY < r.top || event.clientY > r.bottom) emailDialog.close();
+              return;
+            }
             const dialog = document.querySelector('#project-dialog');
             const card = target.closest('.project-card');
             if (card) {

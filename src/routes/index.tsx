@@ -24,6 +24,29 @@ function Index() {
   function handleClick(event: MouseEvent<HTMLDivElement>) {
     const target = event.target;
     if (!(target instanceof Element)) return;
+    const emailDialog = event.currentTarget.querySelector<HTMLDialogElement>("#email-dialog");
+    if (!emailDialog) return;
+    if (target.closest(".email-trigger")) {
+      const status = emailDialog.querySelector<HTMLElement>(".email-status")!;
+      status.textContent = "";
+      if (!emailDialog.open) emailDialog.showModal();
+      return;
+    }
+    if (target.closest(".email-close")) { emailDialog.close(); return; }
+    if (target.closest(".email-copy")) {
+      const input = emailDialog.querySelector<HTMLInputElement>("#email-address")!;
+      const status = emailDialog.querySelector<HTMLElement>(".email-status")!;
+      const fallback = () => { input.focus(); input.select(); status.textContent = "Endereço selecionado. Pressione Ctrl+C ou use a opção Copiar."; };
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(input.value).then(() => { status.textContent = "Endereço copiado!"; }).catch(fallback);
+      } else fallback();
+      return;
+    }
+    if (target === emailDialog) {
+      const r = emailDialog.getBoundingClientRect();
+      if (event.clientX < r.left || event.clientX > r.right || event.clientY < r.top || event.clientY > r.bottom) emailDialog.close();
+      return;
+    }
     const dialog = event.currentTarget.querySelector<HTMLDialogElement>("#project-dialog");
     if (!dialog) return;
     const card = target.closest<HTMLElement>(".project-card");
