@@ -106,7 +106,7 @@ jobs:
           analytics = """<script async src="https://www.googletagmanager.com/gtag/js?id=G-C39KZL044Q"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-C39KZL044Q');</script>"""
           page = head + css + '</style>' + analytics + '</head><body>' + body + '<script>' + js + '</script></body></html>'
           assert "__GR_" not in page
-          assert page.count('class="project-card"') == 6
+          assert page.count('class="project-card"') == 9
           assert 'CODE + AI' in page and 'CORPORATE' in page
           (out / "index.html").write_text(page, encoding="utf-8")
           (out / ".nojekyll").touch()
